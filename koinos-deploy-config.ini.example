@@ -1,0 +1,176 @@
+# Koinos Node Deployment Configuration
+# Edit this file to configure Koinos node deployment
+
+# =============================================================================
+# GENERAL SETTINGS
+# =============================================================================
+
+# Node Type: mainnet or testnet (harbinger)
+NETWORK="mainnet"
+
+# Base directory for Koinos data storage
+# For Linux/macOS: /home/user/koinos or ~/.koinos
+# For Windows: c:\koinos
+KOINOS_BASEDIR="$HOME/.koinos"
+
+# Installation directory (where to clone the repository)
+INSTALL_DIR="$HOME/koinos-node"
+
+# =============================================================================
+# NODE PROFILE CONFIGURATION
+# =============================================================================
+# Choose which services to run on this node
+# Options: minimal, api, block_producer, full
+
+# Profile Options:
+#   minimal         - Core services only (chain, p2p, mempool, block_store)
+#   api             - API node (minimal + jsonrpc + grpc + transaction_store + contract_meta_store + account_history)
+#   block_producer  - Block producer node (minimal + block_producer)
+#   full            - All services (api + block_producer)
+#   custom          - Custom profile (specify individual services below)
+
+NODE_PROFILE="api"
+
+# =============================================================================
+# CUSTOM PROFILE (only used if NODE_PROFILE="custom")
+# =============================================================================
+# Set to "true" to enable, "false" to disable
+
+ENABLE_BLOCK_PRODUCER="false"
+ENABLE_JSONRPC="true"
+ENABLE_GRPC="true"
+ENABLE_TRANSACTION_STORE="true"
+ENABLE_CONTRACT_META_STORE="true"
+ENABLE_ACCOUNT_HISTORY="true"
+
+# =============================================================================
+# NETWORK BINDINGS
+# =============================================================================
+
+# AMQP (RabbitMQ) - Internal message queue
+AMQP_INTERFACE="127.0.0.1"
+AMQP_PORT="5672"
+AMQP_ADMIN_INTERFACE="127.0.0.1"
+AMQP_ADMIN_PORT="15672"
+
+# P2P Network
+P2P_INTERFACE="0.0.0.0"
+P2P_PORT="8888"
+
+# JSON-RPC API
+JSONRPC_INTERFACE="0.0.0.0"
+JSONRPC_PORT="8080"
+
+# gRPC API
+GRPC_INTERFACE="0.0.0.0"
+GRPC_PORT="50051"
+
+# =============================================================================
+# MICROSERVICE CONFIGURATION
+# =============================================================================
+
+# Log Level: debug, info, warn, error
+LOG_LEVEL="info"
+
+# Fork Algorithm: pob (Proof of Burn), fifo, or block-time
+FORK_ALGORITHM="pob"
+
+# Read compute bandwidth limit for API queries (in compute units)
+READ_COMPUTE_BANDWIDTH_LIMIT="10000000"
+
+# Number of worker jobs (0 = auto-detect based on CPU cores)
+WORKER_JOBS="0"
+
+# Instance ID (optional - unique identifier for this node instance)
+INSTANCE_ID=""
+
+# =============================================================================
+# BLOCK PRODUCER CONFIGURATION (only if NODE_PROFILE includes block_producer)
+# =============================================================================
+
+# Block producer private key (WIF format)
+# IMPORTANT: Keep this secure! Never commit to version control!
+# Leave empty to configure manually after deployment
+BLOCK_PRODUCER_PRIVATE_KEY=""
+
+# Algorithm for block producer (rsa or ecdsa)
+BLOCK_PRODUCER_ALGORITHM=""
+
+# Resources directory for block producer
+BLOCK_PRODUCER_RESOURCES_DIR=""
+
+# =============================================================================
+# DOCKER CONFIGURATION
+# =============================================================================
+
+# Microservice versions (leave as "latest" to use the most recent versions)
+# Or specify exact versions like "v1.0.0"
+
+ACCOUNT_HISTORY_TAG="latest"
+BLOCK_PRODUCER_TAG="latest"
+BLOCK_STORE_TAG="latest"
+CHAIN_TAG="latest"
+CONTRACT_META_STORE_TAG="latest"
+GRPC_TAG="latest"
+JSONRPC_TAG="latest"
+MEMPOOL_TAG="latest"
+P2P_TAG="latest"
+TRANSACTION_STORE_TAG="latest"
+
+# =============================================================================
+# ADVANCED SETTINGS
+# =============================================================================
+
+# Auto-restart containers on failure
+AUTO_RESTART="unless-stopped"
+
+# Reset database on deployment (WARNING: This will delete all blockchain data!)
+RESET_DATABASE="false"
+
+# Enable Docker BuildKit for faster builds
+DOCKER_BUILDKIT="1"
+
+# Install Docker if not present
+AUTO_INSTALL_DOCKER="true"
+
+# Install Docker Compose if not present
+AUTO_INSTALL_COMPOSE="true"
+
+# Update system packages before installation
+UPDATE_SYSTEM="true"
+
+# Add current user to docker group (requires logout/login to take effect)
+ADD_USER_TO_DOCKER_GROUP="true"
+
+# =============================================================================
+# FIREWALL CONFIGURATION
+# =============================================================================
+
+# Configure UFW firewall rules (Ubuntu)
+CONFIGURE_FIREWALL="false"
+
+# Allow SSH (recommended if configuring firewall)
+ALLOW_SSH="true"
+SSH_PORT="22"
+
+# =============================================================================
+# MONITORING & ALERTS
+# =============================================================================
+
+# Enable prometheus metrics (if you have monitoring setup)
+ENABLE_METRICS="false"
+METRICS_PORT="9090"
+
+# =============================================================================
+# BACKUP CONFIGURATION
+# =============================================================================
+
+# Backup directory for blockchain data
+BACKUP_DIR="$HOME/koinos-backups"
+
+# Enable automatic backups
+ENABLE_AUTO_BACKUP="false"
+
+# Backup frequency in hours (only if auto-backup enabled)
+BACKUP_FREQUENCY_HOURS="24"
+
